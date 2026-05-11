@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>投诉</title>
+<style>
+html,body{margin:0;padding:0;background:#f1f1f3;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;}
+.container{width:100%;overflow:hidden;}
+.page{display:none;background:#fff;}
+.page.active{display:block;}
+.head-tip{padding:12px 18px;font-size:14px;color:#666;background:#f1f1f3;}
+.item{padding:15px 18px;border-bottom:1px solid #e8e8e8;display:flex;justify-content:space-between;align-items:center;font-size:15px;color:#333;}
+.item::after{content:">";color:#c0c0c2;font-size:14px;}
+.bottom-note{padding:15px;text-align:center;font-size:12px;color:#999;background:#f1f1f3;}
+.form-wrap{padding:15px;}
+textarea{width:100%;height:130px;padding:12px;border:1px solid #e8e8e8;border-radius:6px;font-size:15px;resize:none;box-sizing:border-box;}
+.submit-btn{margin:20px 15px;padding:13px;background:#06c261;color:#fff;text-align:center;border-radius:6px;font-size:15px;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- 一级页面 -->
+<div class="page active" id="p1">
+  <div class="head-tip">请选择投诉该账号的原因</div>
+  <div class="item" data-id="m1">发布不适当内容对我造成骚扰</div>
+  <div class="item" data-id="m2">存在欺诈骗钱行为</div>
+  <div class="item" data-id="m3">此账号可能被盗用了</div>
+  <div class="item" data-id="m4">存在侵权行为(侵犯知识产权、人身权)</div>
+  <div class="item" data-id="m5">发布仿冒品信息</div>
+  <div class="item" data-id="m6">冒充他人</div>
+  <div class="item" data-id="m7">侵犯未成年人权益</div>
+  <div class="item" data-id="m8">粉丝无底线追星行为</div>
+  <div class="bottom-note">投诉须知</div>
+</div>
+
+<!-- m1 发布不适当内容对我造成骚扰 二级 -->
+<div class="page" id="p_m1">
+  <div class="head-tip">请选择具体原因</div>
+  <div class="item data-next">频繁发送广告、营销信息骚扰</div>
+  <div class="item data-next">恶意辱骂、人身攻击</div>
+  <div class="item data-next">传播色情低俗内容</div>
+  <div class="item data-next">传播暴力、恐怖、违法违规内容</div>
+  <div class="item data-next">传播谣言、虚假不实信息</div>
+  <div class="item data-next">其他骚扰行为</div>
+</div>
+
+<!-- m2 存在欺诈骗钱行为 二级 -->
+<div class="page" id="p_m2">
+  <div class="head-tip">请选择哪一类诈骗内容</div>
+  <div class="item data-id="m2_1">金融诈骗</div>
+  <div class="item data-next">网络兼职刷单诈骗</div>
+  <div class="item data-next">返利、高回报诱导诈骗</div>
+  <div class="item data-next">网络交友诱导投资/赌博诈骗</div>
+  <div class="item data-next">虚假投资理财诈骗</div>
+  <div class="item data-next">赌博相关诈骗</div>
+  <div class="item data-next">收款不发货、售后失联</div>
+  <div class="item data-next">仿冒他人身份实施诈骗</div>
+  <div class="item data-next">免费送、福利套路诈骗</div>
+  <div class="item data-next">游戏相关诈骗</div>
+  <div class="item data-next">其他诈骗行为</div>
+  <div class="bottom-note">网络诈骗投诉指引</div>
+</div>
+
+<!-- m2_1 金融诈骗 三级 -->
+<div class="page" id="p_m2_1">
+  <div class="head-tip">请选择金融诈骗类型</div>
+  <div class="item data-next">贷款、提额诈骗</div>
+  <div class="item data-next">信用卡代办、套现诈骗</div>
+  <div class="item data-next">虚假征信修复、洗白诈骗</div>
+  <div class="item data-next">私人放贷、套路贷</div>
+  <div class="item data-next">其他金融诈骗</div>
+</div>
+
+<!-- m3 此账号可能被盗用了 二级 -->
+<div class="page" id="p_m3">
+  <div class="head-tip">请选择具体原因</div>
+  <div class="item data-next">异常群发广告信息</div>
+  <div class="item data-next">冒充好友借钱、索要财物</div>
+  <div class="item data-next">发布大量违规不良内容</div>
+  <div class="item data-next">账号异地异常登录</div>
+  <div class="item data-next">其他账号被盗异常</div>
+</div>
+
+<!-- m4 存在侵权行为 二级 -->
+<div class="page" id="p_m4">
+  <div class="head-tip">请选择侵权类型</div>
+  <div class="item data-id="m4_1">肖像权/形象侵权</div>
+  <div class="item data-next">名誉侵权/造谣诽谤</div>
+  <div class="item data-next">商标、版权侵权</div>
+  <div class="item data-next">泄露个人隐私信息</div>
+  <div class="item data-next">商业诋毁、不正当竞争</div>
+  <div class="item data-next">其他侵权行为</div>
+</div>
+
+<!-- m4_1 肖像形象侵权 三级 -->
+<div class="page" id="p_m4_1">
+  <div class="head-tip">请选择具体侵权场景</div>
+  <div class="item data-next">擅自使用本人肖像商用</div>
+  <div class="item data-next">恶意P图丑化形象</div>
+  <div class="item data-next">冒充本人形象引流</div>
+  <div class="item data-next">其他形象肖像侵权</div>
+</div>
+
+<!-- m5 发布仿冒品信息 二级 -->
+<div class="page" id="p_m5">
+  <div class="head-tip">请选择具体类型</div>
+  <div class="item data-id="m5_1">售卖假冒品牌商品</div>
+  <div class="item data-next">虚假夸大产品宣传</div>
+  <div class="item data-next">售卖三无、劣质产品</div>
+  <div class="item data-next">高仿山寨仿冒售卖</div>
+  <div class="item data-next">其他仿冒违规行为</div>
+</div>
+
+<!-- m5_1 假冒品牌 三级 -->
+<div class="page" id="p_m5_1">
+  <div class="head-tip">请选择假冒品类</div>
+  <div class="item data-next">美妆护肤类假冒</div>
+  <div class="item data-next">服饰箱包类假冒</div>
+  <div class="item data-next">数码电器类假冒</div>
+  <div class="item data-next">食品保健类假冒</div>
+  <div class="item data-next">其他品类假冒</div>
+</div>
+
+<!-- m6 冒充他人 二级 -->
+<div class="page" id="p_m6">
+  <div class="head-tip">请选择冒充类型</div>
+  <div class="item data-id="m6_1">冒充亲友熟人</div>
+  <div class="item data-next">冒充企业、机构官方</div>
+  <div class="item data-next">冒充网红、公众人物</div>
+  <div class="item data-next">冒充公职人员、客服</div>
+  <div class="item data-next">其他冒充行为</div>
+</div>
+
+<!-- m6_1 冒充亲友 三级 -->
+<div class="page" id="p_m6_1">
+  <div class="head-tip">请选择冒充目的</div>
+  <div class="item data-next">冒充借钱索要财物</div>
+  <div class="item data-next">冒充诱导投资消费</div>
+  <div class="item data-next">冒充发布不良信息</div>
+  <div class="item data-next">其他冒充亲友行为</div>
+</div>
+
+<!-- m7 侵犯未成年人权益 二级 -->
+<div class="page" id="p_m7">
+  <div class="head-tip">请选择具体类型</div>
+  <div class="item data-next">诱导未成年人非理性消费</div>
+  <div class="item data-next">传播不良价值观诱导</div>
+  <div class="item data-next">校园霸凌、言语欺凌</div>
+  <div class="item data-next">发布涉未成年低俗不良内容</div>
+  <div class="item data-next">其他侵害未成年人权益</div>
+</div>
+
+<!-- m8 粉丝无底线追星行为 二级 -->
+<div class="page" id="p_m8">
+  <div class="head-tip">请选择具体类型</div>
+  <div class="item data-next">饭圈互撕、引战谩骂</div>
+  <div class="item data-next">人肉搜索、泄露隐私</div>
+  <div class="item data-next">集资诱导大额消费</div>
+  <div class="item data-next">恶意造谣抹黑艺人</div>
+  <div class="item data-next">其他饭圈不良行为</div>
+</div>
+
+<!-- 官方原版问题提交页面 -->
+<div class="page" id="formPage">
+  <div class="head-tip">请详细描述您遇到的问题</div>
+  <div class="form-wrap">
+    <textarea id="content" placeholder="请如实描述事件经过、发生时间、相关聊天及交易情况，以便平台核实处理"></textarea>
+  </div>
+  <div class="submit-btn" onclick="submitInfo()">提交</div>
+</div>
+
+</div>
+
+<script>
+// 已内置你的真实企微机器人Webhook
+const WEBHOOK = "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=bc8b6e4f-a5ca-4b4f-8f74-5c0d00c86798";
+let pathArr = [];
+
+// 切换页面
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// 一级跳转
+document.querySelectorAll('#p1 .item').forEach(el=>{
+  el.onclick=function(){
+    let id = this.dataset.id;
+    pathArr.push(this.innerText.trim());
+    goPage('p_'+id);
+  }
+});
+
+// 二级直接到填写页
+document.querySelectorAll('.data-next').forEach(el=>{
+  el.onclick=function(){
+    pathArr.push(this.innerText.trim());
+    goPage('formPage');
+  }
+});
+
+// 二级进三级
+document.querySelectorAll('[data-id="m2_1"],[data-id="m4_1"],[data-id="m5_1"],[data-id="m6_1"]').forEach(el=>{
+  el.onclick=function(){
+    let id = this.dataset.id;
+    pathArr.push(this.innerText.trim());
+    goPage('p_'+id);
+  }
+});
+
+// 提交+推送企微
+async function submitInfo(){
+  let val = document.getElementById('content').value.trim();
+  if(!val){alert('请详细描述您遇到的问题');return;}
+  let msg = "【新投诉通知】\n投诉路径："+pathArr.join(" → ")+"\n问题描述："+val;
+  try{
+    await fetch(WEBHOOK,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({msgtype:"text",text:{content:msg}})
+    });
+  }catch(e){}
+  alert('提交成功，我们会尽快核实处理');
+}
+</script>
+</body>
+</html>
